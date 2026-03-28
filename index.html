@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NorthStar | Education & Career Guidance</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0d1b2f;
+      --panel: rgba(255,255,255,0.08);
+      --panel-strong: rgba(255,255,255,0.12);
+      --text: #eef4ff;
+      --muted: #b6c3db;
+      --line: rgba(255,255,255,0.14);
+      --accent: #7cc7ff;
+      --accent-2: #b48cff;
+      --success: #7ef0c2;
+      --shadow: 0 18px 50px rgba(0,0,0,0.28);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(124,199,255,0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(180,140,255,0.18), transparent 24%),
+        linear-gradient(180deg, #06101c 0%, #081528 45%, #0b1730 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 17, 31, 0.75);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .star {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07111f;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 78px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(124,199,255,0.12);
+      border: 1px solid rgba(124,199,255,0.24);
+      color: var(--accent);
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.9rem);
+      line-height: 0.98;
+      margin: 0 0 18px;
+      letter-spacing: -1.8px;
+    }
+
+    .lead {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 690px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: var(--panel-strong);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07111f;
+      border: none;
+    }
+
+    .hero-card,
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -50px auto;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(124,199,255,0.35), transparent 62%);
+      border-radius: 50%;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .mini {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .mini strong {
+      display: block;
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+      color: var(--success);
+    }
+
+    section {
+      padding: 28px 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      margin: 0 0 8px;
+    }
+
+    .section-subtitle {
+      margin: 0 0 22px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .card {
+      padding: 22px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .muted { color: var(--muted); }
+
+    ul.clean {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .steps {
+      counter-reset: step;
+      display: grid;
+      gap: 14px;
+    }
+
+    .step {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 16px;
+      position: relative;
+      padding-left: 64px;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07111f;
+    }
+
+    .placeholder {
+      min-height: 180px;
+      border: 1.5px dashed rgba(255,255,255,0.25);
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--muted);
+      background: rgba(255,255,255,0.03);
+      padding: 16px;
+    }
+
+    .quote {
+      padding: 18px;
+      border-left: 3px solid var(--accent);
+      background: rgba(124,199,255,0.08);
+      border-radius: 0 18px 18px 0;
+      margin-top: 12px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(126,240,194,0.12);
+      border: 1px solid rgba(126,240,194,0.24);
+      color: var(--success);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 34px 0 60px;
+      color: var(--muted);
+    }
+
+    .footer-box {
+      padding: 22px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home">
+        <span class="star">★</span>
+        <span>NorthStar</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#functionality">Functionality</a>
+        <a href="#prototype">Prototype</a>
+        <a href="#technical">Technical</a>
+        <a href="#interview">Interview</a>
+        <a href="#authors">Authors</a>
+        <a href="#timeline">Timeline</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">Education • Career Guidance • Future Planning</div>
+          <h1>Find your path with NorthStar.</h1>
+          <p class="lead">
+            Welcome to NorthStar! NorthStar is your guide in the world of education and career choices. We created this project for people who are searching for direction, feeling uncertain about their next steps, or wanting a clearer understanding of future pathways.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#about">Explore the Project</a>
+            <a class="btn" href="#functionality">See How It Works</a>
+          </div>
+          <p class="muted">
+            Our goal is to help users see the path clearly instead of getting lost among too many options.
+          </p>
+        </div>
+
+        <div class="hero-card">
+          <h3 style="margin-top:0; font-size:1.35rem;">What you will find here</h3>
+          <ul class="clean muted">
+            <li>Clear insights into education and career options</li>
+            <li>Useful resources, opportunities, and practical advice</li>
+            <li>Support for students, parents, and anyone planning their future</li>
+          </ul>
+          <div class="mini-grid">
+            <div class="mini">
+              <strong>01</strong>
+              Project mission
+            </div>
+            <div class="mini">
+              <strong>02</strong>
+              User-focused guidance
+            </div>
+            <div class="mini">
+              <strong>03</strong>
+              Practical planning tools
+            </div>
+            <div class="mini">
+              <strong>04</strong>
+              Growth opportunities
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">1. Project Description</h2>
+        <p class="section-subtitle">
+          This section explains what NorthStar is, what problem it solves, why it matters, and what makes it unique.
+        </p>
+        <div class="grid-2">
+          <article class="card">
+            <h3>What the product is</h3>
+            <p class="muted">
+              NorthStar is a website designed to guide users through education and career decisions. It works as an informational and support platform where visitors can better understand pathways, opportunities, and practical next steps.
+            </p>
+          </article>
+          <article class="card">
+            <h3>What problem it solves</h3>
+            <p class="muted">
+              Many students and families feel overwhelmed by too many choices, unclear information, and uncertainty about the future. NorthStar organizes that information into a clearer and more supportive experience.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Why it matters</h3>
+            <p class="muted">
+              Education and career decisions shape long-term success. A reliable platform can reduce confusion, save time, and help people make more confident choices.
+            </p>
+          </article>
+          <article class="card">
+            <h3>What makes it unique</h3>
+            <p class="muted">
+              NorthStar combines guidance, accessible explanations, practical resources, and future-focused support in one place. It is designed to be simple, welcoming, and useful for different types of users.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="functionality">
+      <div class="container">
+        <h2 class="section-title">2. Full Functionality Presentation</h2>
+        <p class="section-subtitle">
+          This section clearly shows how the product works, including key features explained step-by-step and areas for screenshots, demos, or visuals.
+        </p>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>How NorthStar works</h3>
+            <div class="steps">
+              <div class="step">
+                <strong>Explore categories</strong><br />
+                Users begin by browsing education paths, career fields, or guidance resources.
+              </div>
+              <div class="step">
+                <strong>Compare options</strong><br />
+                Visitors review different pathways, opportunities, and practical advice in one place.
+              </div>
+              <div class="step">
+                <strong>Find support</strong><br />
+                Students, parents, and planners can access information that helps them make decisions with more confidence.
+              </div>
+              <div class="step">
+                <strong>Plan next steps</strong><br />
+                Users leave with a clearer sense of direction and a better understanding of possible future routes.
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Visual demo area</h3>
+            <div class="placeholder">
+              Add screenshots, a short video demo, or interface previews here.<br />
+              Example: homepage view, resources page, career categories page, decision guide page.
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-3" style="margin-top:18px;">
+          <article class="card">
+            <h3>Main Feature 1</h3>
+            <p class="muted">Education guidance section with clear explanations of study options and pathways.</p>
+          </article>
+          <article class="card">
+            <h3>Main Feature 2</h3>
+            <p class="muted">Career exploration area with useful descriptions, opportunities, and practical advice.</p>
+          </article>
+          <article class="card">
+            <h3>Main Feature 3</h3>
+            <p class="muted">Support-focused content for students, parents, and people planning their future.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="prototype">
+      <div class="container">
+        <h2 class="section-title">3. Final Sketches / Prototype</h2>
+        <p class="section-subtitle">
+          Use this section to present the clean, finalized version of the design. It should match the final website idea, not rough drafts.
+        </p>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Homepage layout</h3>
+            <div class="placeholder">Insert a final homepage wireframe or UI screenshot here.</div>
+          </article>
+          <article class="card">
+            <h3>Feature page layout</h3>
+            <div class="placeholder">Insert a finalized design for a resources page, pathways page, or guidance section.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="technical">
+      <div class="container">
+        <h2 class="section-title">4. Technical & Functional Requirements</h2>
+        <p class="section-subtitle">
+          This section explains the technologies used and summarizes what the system does.
+        </p>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Technologies used</h3>
+            <ul class="clean muted">
+              <li>HTML5 for website structure</li>
+              <li>CSS3 for design, layout, and responsiveness</li>
+              <li>GitHub for project hosting and version control</li>
+              <li>GitHub Pages for public website access</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Functional requirements</h3>
+            <ul class="clean muted">
+              <li>Responsive homepage accessible on desktop and mobile</li>
+              <li>Clear navigation between sections</li>
+              <li>Project explanation for presentation purposes</li>
+              <li>Visual areas for screenshots, demo, and prototype</li>
+              <li>Sections for sponsor feedback, authors, timeline, and future plans</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="interview">
+      <div class="container">
+        <h2 class="section-title">5. Sponsor Interview</h2>
+        <p class="section-subtitle">
+          This section is required in the PDF. Replace the sample content below with your real sponsor or client interview.
+        </p>
+        <div class="card">
+          <h3>Sample interview structure</h3>
+          <p><strong>Question 1:</strong> Why do you think a project like NorthStar is useful?</p>
+          <div class="quote">Sample answer: “It can help students and families understand choices more clearly and reduce confusion during important decision-making.”</div>
+          <p><strong>Question 2:</strong> What feature would be most valuable for users?</p>
+          <div class="quote">Sample answer: “Practical guidance and easy-to-understand information would make the platform more effective.”</div>
+          <p><strong>What we learned from the feedback:</strong></p>
+          <p class="muted">The feedback suggests that clarity, simplicity, and practical value should remain central in the final version of the website.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="authors">
+      <div class="container">
+        <h2 class="section-title">6. About the Authors</h2>
+        <p class="section-subtitle">
+          Team members, roles, and motivations.
+        </p>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Duman Sultan</h3>
+            <p class="pill">Role: Project Lead</p>
+            <p class="muted">Responsible for project planning, content direction, and final coordination.</p>
+            <p class="muted">Motivation: to help students and families make clearer education and career decisions.</p>
+          </article>
+          <article class="card">
+            <h3>Yeleulov Aliaskar</h3>
+            <p class="pill">Role: Designer / Developer</p>
+            <p class="muted">Worked on visual design, page structure, and website development.</p>
+            <p class="muted">Motivation: to build a simple and useful platform that guides users toward the right path.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="container">
+        <h2 class="section-title">7. Additional Information</h2>
+        <p class="section-subtitle">
+          The assignment requires a timeline and future improvements. Both are included below.
+        </p>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Project timeline</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <strong>Phase 1</strong>
+                <div>
+                  <strong>Idea and planning</strong>
+                  <div class="muted">Defined the problem, target audience, and overall project goal.</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <strong>Phase 2</strong>
+                <div>
+                  <strong>Research and structure</strong>
+                  <div class="muted">Collected information, planned page sections, and shaped the content flow.</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <strong>Phase 3</strong>
+                <div>
+                  <strong>Design and development</strong>
+                  <div class="muted">Built the homepage layout, visual identity, and presentation-ready content.</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <strong>Phase 4</strong>
+                <div>
+                  <strong>Final testing</strong>
+                  <div class="muted">Reviewed the website, improved clarity, and prepared for GitHub publication.</div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Future improvements</h3>
+            <ul class="clean muted">
+              <li>Add interactive quizzes for career and education exploration</li>
+              <li>Create separate pages for majors, professions, and opportunities</li>
+              <li>Include real success stories, interviews, and expert advice</li>
+              <li>Add search and filtering tools for easier navigation</li>
+              <li>Expand support materials for parents and students</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-box">
+        <h3 style="margin-top:0;">NorthStar</h3>
+        <p class="muted">
+          Helping users see the path clearly — and not get lost among the options.
+        </p>
+        <p class="muted">
+          Before final submission, replace placeholder author details, sponsor interview content, screenshots, and add your public website link plus GitHub repository link.
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
